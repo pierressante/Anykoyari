@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — anykoyari by j</title>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-icon">
+      <img src="images/logo.png" alt="anykoyari logo">
+    </div>
+    <div class="sidebar-logo-text">
+      <strong>anykoyari by j</strong>
+      <span>Admin Panel</span>
+    </div>
+  </div>
+
+  <div class="sidebar-section-label">Main</div>
+  <nav class="sidebar-nav">
+    <button class="sidebar-link active" data-section="dashboard">
+      <span class="link-icon"><img src="images/svgs/house.svg" alt=""></span> Dashboard
+    </button>
+    <button class="sidebar-link" data-section="orders">
+      <span class="link-icon"><img src="images/svgs/box-solid-full.svg" alt=""></span> Orders & Customers
+    </button>
+    <button class="sidebar-link" data-section="products">
+      <span class="link-icon"><img src="images/svgs/box-solid-full.svg" alt=""></span> Products
+    </button>
+    <button class="sidebar-link" data-section="messages">
+      <span class="link-icon"><img src="images/svgs/envelope-solid-full.svg" alt=""></span> Messages
+    </button>
+  </nav>
+
+  <div class="sidebar-section-label">System</div>
+  <nav class="sidebar-nav flex-none">
+    <button class="sidebar-link" data-section="settings">
+      <span class="link-icon"><img src="images/svgs/gear.svg" alt=""></span> Settings
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <span id="dbStatus"><span class="status-dot"></span> Connecting…</span>
+    <a href="index.html">← Back to Site</a>
+  </div>
+</aside>
+
+<div class="main">
+
+  <header class="topbar header">
+    <div class="container header-content">
+      <div class="topbar-left">
+        <button id="sidebarToggle">☰</button>
+        <span id="pageTitle">Dashboard</span>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-primary" id="addProductBtn">+ Add Product</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-body">
+
+    <section class="section active" id="sec-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card accent">
+          <div class="sv" id="dTotal" data-val="0">0</div>
+          <div class="sl">Total Products</div>
+        </div>
+        <div class="stat-card">
+          <div class="sv" id="dInStock" data-val="0">0</div>
+          <div class="sl">In Stock</div>
+        </div>
+        <div class="stat-card">
+          <div class="sv" id="dOos" data-val="0">0</div>
+          <div class="sl">Out of Stock</div>
+        </div>
+        <div class="stat-card">
+          <div class="sv" id="dClay" data-val="0">0</div>
+          <div class="sl">Clay Figurines</div>
+        </div>
+        <div class="stat-card">
+          <div class="sv" id="dCrochet" data-val="0">0</div>
+          <div class="sl">Crochet Items</div>
+        </div>
+        <div class="stat-card">
+          <div class="sv" id="dCustom" data-val="0">0</div>
+          <div class="sl">Customizable</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card-head">
+            <h3>Recent Products</h3>
+            <button class="sidebar-link card-action-btn" data-section="products">View All →</button>
+          </div>
+          <div class="card-body">
+            <div id="recentProducts"><p class="loading-text">Loading…</p></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Category Breakdown</h3></div>
+          <div class="card-body">
+            <div class="bar-track" id="categoryBar"></div>
+            <div class="bar-legend">
+              <div class="legend-item">
+                <div class="legend-dot clay"></div>
+                Clay: <strong id="clayPct" data-val="0">0</strong>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot crochet"></div>
+                Crochet: <strong id="crochetPct" data-val="0">0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sec-orders">
+      <div class="table-toolbar">
+        <input type="text" id="ordersSearch" class="table-search" placeholder="Search by order ref, email, or customer name…">
+        <span id="ordersCount" class="toolbar-meta"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order Ref</th>
+              <th>Customer</th>
+              <th>Email</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Payment</th>
+              <th>Notes</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody">
+            <tr><td colspan="9" class="empty-cell">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="sec-products">
+      <div class="table-toolbar">
+        <input type="text" id="tableSearch" class="table-search" placeholder="Search by name or category…">
+        <span id="tableCount" class="toolbar-meta"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Custom</th>
+              <th>Toggle</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productsTableBody">
+            <tr><td colspan="8" class="empty-cell">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+
+    <section class="section" id="sec-messages">
+      <div class="card">
+        <div class="card-head">
+          <h3>Contact Messages</h3>
+          <span id="messagesCount" class="section-meta"></span>
+        </div>
+        <div class="card-body">
+          <div class="messages-list" id="messagesList">
+            <p class="loading-text">Loading…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sec-settings">
+      <div class="settings-grid">
+        <div class="settings-card">
+          <h4><img src="images/svgs/link.svg" alt="" class="settings-icon"> API &amp; Backend</h4>
+          <div class="setting-row">
+            <span class="setting-label">API Base URL</span>
+            <span class="setting-val">anykoyari.site</span>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">Products endpoint</span>
+            <a class="setting-link" href="https://anykoyari.site/router.php?_path=products" target="_blank">View →</a>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">Seed products</span>
+            <a class="setting-link" href="https://anykoyari.site/router.php?_path=seed" target="_blank">Run seed →</a>
+          </div>
+        </div>
+        <div class="settings-card">
+          <h4><img src="images/svgs/database.svg" alt="" class="settings-icon"> Database</h4>
+          <div class="setting-row">
+            <span class="setting-label">Database name</span>
+            <span class="setting-val">anyklepo_anykoyari</span>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">DB User</span>
+            <span class="setting-val">anyklepo_pierremori</span>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">phpMyAdmin</span>
+            <a class="setting-link" href="https://anykoyari.site/phpmyadmin" target="_blank">Open →</a>
+          </div>
+        </div>
+        <div class="settings-card">
+          <h4><img src="images/svgs/globe.svg" alt="" class="settings-icon"> Site Links</h4>
+          <div class="setting-row">
+            <span class="setting-label">Homepage</span>
+            <a class="setting-link" href="https://anykoyari.site" target="_blank">Open →</a>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">Shop</span>
+            <a class="setting-link" href="https://anykoyari.site/shop.html" target="_blank">Open →</a>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">Cart</span>
+            <a class="setting-link" href="https://anykoyari.site/cart.html" target="_blank">Open →</a>
+          </div>
+        </div>
+        <div class="settings-card">
+          <h4><img src="images/svgs/mobile.svg" alt="" class="settings-icon"> Social Media</h4>
+          <div class="setting-row">
+            <span class="setting-label">Instagram</span>
+            <a class="setting-link" href="https://www.instagram.com/anykoyarii_" target="_blank">@anykoyarii_ →</a>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">Facebook</span>
+            <a class="setting-link" href="https://www.facebook.com/anikoyaribyj" target="_blank">View →</a>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">TikTok</span>
+            <a class="setting-link" href="https://www.tiktok.com/@anykoyarii_" target="_blank">@anykoyarii_ →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="productModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle">Add Product</h3>
+      <button class="btn-close" id="closeModal"><img src="images/svgs/xmark.svg" alt="Close"></button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <label>Product Name *</label>
+        <input type="text" id="fName" placeholder="e.g. Miniature Succulent Planter Set">
+      </div>
+      <div>
+        <label>Description *</label>
+        <textarea id="fDesc" placeholder="Short product description…"></textarea>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Category *</label>
+          <select id="fCategory">
+            <option value="clay">Clay Figurine</option>
+            <option value="crochet">Crochet</option>
+          </select>
+        </div>
+        <div>
+          <label>Price (₱) *</label>
+          <input type="number" id="fPrice" placeholder="e.g. 450" min="0" step="1">
+        </div>
+      </div>
+      <div>
+        <label>Image URL *</label>
+        <input type="url" id="fImage" placeholder="https://…">
+        <img id="imgPreview" alt="preview">
+      </div>
+      <div>
+        <label>Tags <span class="hint-text">(comma-separated)</span></label>
+        <input type="text" id="fTags" placeholder="e.g. gift, mini, kawaii">
+      </div>
+      <div class="toggle-row">
+        <label class="toggle-item">
+          <input type="checkbox" id="fInStock" checked> In Stock
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="fCustomizable"> Customizable
+        </label>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-delete-product" id="deleteProductBtn">Delete Product</button>
+      <div class="flex-spacer"></div>
+      <button class="btn-cancel" id="cancelModal">Cancel</button>
+      <button class="btn-save"   id="saveProductBtn">Save Product</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="admin-toast" id="adminToast">
+  <img src="images/svgs/check.svg" alt="" class="toast-icon" id="adminToastIcon">
+  <span id="adminToastMsg">Done!</span>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

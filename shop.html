@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop — anykoyari by j</title>
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="anykoyari logo" class="icon">
+                </a>
+                <nav class="nav-desktop">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="shop.html" class="nav-link active">Shop</a>
+                    <a href="our-story.html" class="nav-link">Our Story</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+                        <img src="images/svgs/bag-shopping-solid-full.svg" alt="" class="icon svg-warm-glow">
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                        <img src="images/svgs/bars-solid-full.svg" alt="" class="menu-icon svg-soft-blur">
+                        <img src="images/svgs/xmark-solid-full.svg" alt="" class="close-icon svg-soft-blur">
+                    </button>
+                </div>
+            </div>
+            <nav class="nav-mobile" id="mobileNav">
+                <a href="index.html" class="nav-link-mobile">Home</a>
+                <a href="shop.html" class="nav-link-mobile">Shop</a>
+                <a href="our-story.html" class="nav-link-mobile">Our Story</a>
+                <a href="contact.html" class="nav-link-mobile">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="shop-main">
+        <div class="container">
+
+            <div class="shop-header">
+                <div class="shop-header-text">
+                    <h1 class="shop-title">Our Products</h1>
+                    <p class="shop-subtitle">Explore our complete collection of handcrafted clay figurines and crochet creations. Each piece is made with love and attention to detail.</p>
+                </div>
+            </div>
+
+            <div class="filters-bar">
+                <div class="search-wrap">
+                    <img src="images/svgs/magnifying-glass-solid-full.svg" alt="" class="search-icon">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search products…" autocomplete="off">
+                    <button class="search-clear hidden" id="searchClear" aria-label="Clear search">
+                        <img src="images/svgs/xmark-solid-full.svg" alt="" class="icon">
+                    </button>
+                </div>
+
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label class="filter-label">Category</label>
+                        <div class="category-pills" id="categoryPills">
+                            <button class="pill active" data-cat="all">All</button>
+                            <button class="pill clay" data-cat="clay">
+                                <img src="images/svgs/clay.svg" alt="" class="icon"> Clay Figurines
+                            </button>
+                            <button class="pill crochet" data-cat="crochet">
+                                <img src="images/svgs/thick-thread-spool.svg" alt="" class="icon"> Crochet
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label" for="priceFilter">Price Range</label>
+                        <div class="select-wrap">
+                            <select class="price-select" id="priceFilter">
+                                <option value="all">All Prices</option>
+                                <option value="0-300">Under ₱300</option>
+                                <option value="300-600">₱300 – ₱600</option>
+                                <option value="600-1000">₱600 – ₱1,000</option>
+                                <option value="1000+">₱1,000+</option>
+                            </select>
+                            <img src="images/svgs/chevron-down-solid-full.svg" alt="" class="select-arrow">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label" for="sortSelect">Sort By</label>
+                        <div class="select-wrap">
+                            <select class="price-select" id="sortSelect">
+                                <option value="default">Featured</option>
+                                <option value="price-asc">Price: Low → High</option>
+                                <option value="price-desc">Price: High → Low</option>
+                                <option value="name-asc">Name A–Z</option>
+                            </select>
+                            <img src="images/svgs/chevron-down-solid-full.svg" alt="" class="select-arrow">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label" for="designFilter">Product Type</label>
+                        <div class="select-wrap">
+                            <select class="price-select" id="designFilter">
+                                <option value="all">All Types</option>
+                                <option value="figurine">Figurine</option>
+                                <option value="home decor">Home Decor</option>
+                                <option value="flowers">Flowers</option>
+                                <option value="cake">Cake</option>
+                            </select>
+                            <img src="images/svgs/chevron-down-solid-full.svg" alt="" class="select-arrow">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-bar">
+                <span id="resultsCount" class="results-count">Showing <strong>0</strong> products</span>
+                <button class="clear-filters-btn hidden" id="clearFilters">
+                    <img src="images/svgs/rotate-left-solid-full.svg" alt="" class="icon"> Reset filters
+                </button>
+            </div>
+
+            <div class="shop-products-grid" id="shopGrid"></div>
+
+            <div class="empty-state hidden" id="emptyState">
+                <img src="images/svgs/face-sad-tear-solid-full.svg" alt="" class="icon">
+                <h3>No products found</h3>
+                <p>Try adjusting your search or filters</p>
+                <button class="btn btn-outline" id="resetFromEmpty">Reset Filters</button>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="toast" id="toast">
+        <img src="images/svgs/circle-dot-solid-full.svg" alt="" class="icon">
+        <span id="toastMsg">Added to cart!</span>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-brand">
+                    <div class="footer-logo"><span>anykoyari by j</span></div>
+                    <p>Handcrafted air dry clay figurines and crocheted treasures made with love and care.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="shop.html"><img src="images/svgs/circle-dot-solid-full.svg" alt="" class="icon"> Clay Figurines</a></li>
+                        <li><a href="shop.html"><img src="images/svgs/circle-dot-solid-full.svg" alt="" class="icon"> Crochet Items</a></li>
+                        <li><a href="shop.html"><img src="images/svgs/circle-dot-solid-full.svg" alt="" class="icon"> All Products</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Website</h4>
+                    <ul>
+                        <li><a href="index.html"><img src="images/svgs/circle-dot-solid-full.svg" alt="" class="icon"> Home</a></li>
+                        <li><a href="shop.html"><img src="images/svgs/circle-dot-solid-full.svg" alt="" class="icon"> Shop</a></li>
+                        <li><a href="cart.html"><img src="images/svgs/circle-dot-solid-full.svg" alt="" class="icon"> Cart</a></li>
+                        <li><a href="our-story.html"><img src="images/svgs/circle-dot-solid-full.svg" alt="" class="icon"> Our Story</a></li>
+                        <li><a href="contact.html"><img src="images/svgs/circle-dot-solid-full.svg" alt="" class="icon"> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="account.html"><img src="images/svgs/circle-dot-solid-full.svg" alt="" class="icon"> My Account</a></li>
+                        <li><a href="faq.html"><img src="images/svgs/circle-dot-solid-full.svg" alt="" class="icon"> FAQs</a></li>
+                        <li><a href="track-order.html"><img src="images/svgs/circle-dot-solid-full.svg" alt="" class="icon"> Track Order</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <p>Follow us for behind-the-scenes, new releases, and special offers!</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/anykoyarii_?igsh=MW11OWlkdTNlcmF0cw%3D%3D" class="social-icon" aria-label="Instagram" target="_blank" rel="noopener"><img src="images/svgs/instagram-brands-solid-full.svg" alt="" class="icon svg-warm-glow"></a>
+                        <a href="https://www.facebook.com/anikoyaribyj?rdid=7JLcK8GS4vIcv7kY&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F19JnZhyRYL%2F#" class="social-icon" aria-label="Facebook" target="_blank" rel="noopener"><img src="images/svgs/facebook-f-brands-solid-full.svg" alt="" class="icon svg-warm-glow"></a>
+                        <a href="https://www.tiktok.com/@anykoyarii_?_r=1&_t=ZS-96BPZOkK5hI" class="social-icon" aria-label="TikTok" target="_blank" rel="noopener"><img src="images/svgs/tiktok-brands-solid-full.svg" alt="" class="icon svg-warm-glow"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 anykoyari by j. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
