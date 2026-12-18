@@ -1,0 +1,43 @@
+:root {
+  --ion-color-primary: #e07c54;
+  --ion-color-primary-rgb: 224, 124, 84;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #c4673a;
+  --ion-color-primary-tint: #e38965;
+
+  --ion-color-secondary: #c2a4dd;
+  --ion-color-secondary-rgb: 194, 164, 221;
+  --ion-color-secondary-contrast: #1c0533;
+  --ion-color-secondary-contrast-rgb: 28, 5, 51;
+  --ion-color-secondary-shade: #a68bc2;
+  --ion-color-secondary-tint: #c8ade0;
+
+  --ion-color-tertiary: #fda9b6;
+  --ion-color-tertiary-rgb: 253, 169, 182;
+  --ion-color-tertiary-contrast: #1c0533;
+  --ion-color-tertiary-contrast-rgb: 28, 5, 51;
+  --ion-color-tertiary-shade: #df95a0;
+  --ion-color-tertiary-tint: #fdb2bd;
+
+  --ion-background-color: #fffbf7;
+  --ion-text-color: #1c0533;
+  --ion-font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+
+  /* Anykoyari Brand Tokens */
+  --ak-yellow: #f6f089;
+  --ak-brown: #6f5e15;
+  --ak-pink: #fda9b6;
+  --ak-pink-dark: #f2348f;
+  --ak-orange: #e07c54;
+  --ak-orange-hover: #c4673a;
+  --ak-purple: #c2a4dd;
+  --ak-purple-dark: #a68bc2;
+  --ak-light-bg: #fdf3f4;
+  --ak-cream: #fffbf7;
+  --ak-ink: #1c0533;
+  --ak-ink-soft: #666666;
+  --ak-font-heading: "Mochi Boom", system-ui, sans-serif;
+  --ak-font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --ak-font-accent: "Caveat", cursive;
+}

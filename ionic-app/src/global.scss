@@ -1,0 +1,61 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+@font-face {
+  font-family: "Mochi Boom";
+  src: url("assets/fonts/Mochi-Boom-DEMO.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+body {
+  font-family: var(--ak-font-body);
+  color: var(--ak-ink);
+  background: var(--ak-cream);
+}
+
+.ak-heading {
+  font-family: var(--ak-font-heading);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.ak-accent {
+  font-family: var(--ak-font-accent);
+}
+
+ion-toolbar.ak-toolbar {
+  --background: #fffbf7;
+  --color: #1c0533;
+  --border-color: rgba(194, 164, 221, 0.25);
+}
+
+ion-tab-bar.ak-tabbar {
+  --background: #fffbf7;
+  --color: #666666;
+  --color-selected: #e07c54;
+  border-top: 1px solid rgba(194, 164, 221, 0.3);
+}
+
+.ak-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(253, 169, 182, 0.2);
+  color: #1c0533;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
